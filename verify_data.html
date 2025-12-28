@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Verification</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .status {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .status.success {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .status.error {
+            border-left: 4px solid #f44336;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: #2196F3;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .count {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2196F3;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Theme Toggle Button -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode"
+            style="background: white; border: 2px solid #ddd; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.3s;">
+            <i class="fa-solid fa-sun" style="color: #f39c12;"></i>
+            <i class="fa-solid fa-moon" style="color: #3498db; display: none;"></i>
+        </button>
+    </div>
+
+    <h1>🛫 Airplane Database Verification</h1>
+
+    <div id="status" class="status">
+        <div class="loading">Loading data from database...</div>
+    </div>
+
+    <div class="section">
+        <h2>📊 Record Counts</h2>
+        <div id="counts"></div>
+    </div>
+
+    <div class="section">
+        <h2>✈️ Airlines</h2>
+        <div id="airlines"></div>
+    </div>
+
+    <div class="section">
+        <h2>🌍 Airports</h2>
+        <div id="airports"></div>
+    </div>
+
+    <div class="section">
+        <h2>🛫 Flights</h2>
+        <div id="flights"></div>
+    </div>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Apply saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                if (body.classList.contains('dark-mode')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+
+        const API_URL = 'http://localhost:3000/api';
+
+        async function loadData() {
+            try {
+                // Fetch all data
+                const [airlines, airports, flights, passengers, employees, gates] = await Promise.all([
+                    fetch(`${API_URL}/airlines`).then(r => r.json()),
+                    fetch(`${API_URL}/airports`).then(r => r.json()),
+                    fetch(`${API_URL}/flights`).then(r => r.json()),
+                    fetch(`${API_URL}/passengers`).then(r => r.json()),
+                    fetch(`${API_URL}/employees`).then(r => r.json()),
+                    fetch(`${API_URL}/gates`).then(r => r.json())
+                ]);
+
+                // Update status
+                document.getElementById('status').className = 'status success';
+                document.getElementById('status').innerHTML = `
+                    <h3>✅ Database Connection Successful!</h3>
+                    <p>Successfully loaded data from airplane.db</p>
+                `;
+
+                // Show counts
+                document.getElementById('counts').innerHTML = `
+                    <table>
+                        <tr><th>Table</th><th>Record Count</th></tr>
+                        <tr><td>Airlines</td><td class="count">${airlines.length}</td></tr>
+                        <tr><td>Airports</td><td class="count">${airports.length}</td></tr>
+                        <tr><td>Flights</td><td class="count">${flights.length}</td></tr>
+                        <tr><td>Passengers</td><td class="count">${passengers.length}</td></tr>
+                        <tr><td>Employees</td><td class="count">${employees.length}</td></tr>
+                        <tr><td>Gates</td><td class="count">${gates.length}</td></tr>
+                    </table>
+                `;
+
+                // Show airlines
+                document.getElementById('airlines').innerHTML = `
+                    <table>
+                        <tr><th>ID</th><th>Name</th><th>Established</th></tr>
+                        ${airlines.map(a => `
+                            <tr>
+                                <td>${a.id}</td>
+                                <td>${a.name}</td>
+                                <td>${a.est}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                `;
+
+                // Show airports (first 15)
+                document.getElementById('airports').innerHTML = `
+                    <table>
+                        <tr><th>Code</th><th>Name</th><th>City</th><th>Country</th></tr>
+                        ${airports.slice(0, 15).map(a => `
+                            <tr>
+                                <td><strong>${a.id}</strong></td>
+                                <td>${a.name}</td>
+                                <td>${a.city}</td>
+                                <td>${a.country}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                    <p><em>Showing 15 of ${airports.length} airports</em></p>
+                `;
+
+                // Show flights (first 15)
+                document.getElementById('flights').innerHTML = `
+                    <table>
+                        <tr><th>Flight #</th><th>Airline</th><th>From</th><th>To</th><th>Status</th><th>Time</th></tr>
+                        ${flights.slice(0, 15).map(f => `
+                            <tr>
+                                <td><strong>${f.no}</strong></td>
+                                <td>${f.airline}</td>
+                                <td>${f.from}</td>
+                                <td>${f.to}</td>
+                                <td>${f.status}</td>
+                                <td>${f.time}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                    <p><em>Showing 15 of ${flights.length} flights</em></p>
+                `;
+
+            } catch (error) {
+                document.getElementById('status').className = 'status error';
+                document.getElementById('status').innerHTML = `
+                    <h3>❌ Error Loading Data</h3>
+                    <p>${error.message}</p>
+                    <p><strong>Make sure the server is running:</strong> npm start</p>
+                `;
+            }
+        }
+
+        // Load data when page loads
+        loadData();
+    </script>
+</body>
+
+</html>

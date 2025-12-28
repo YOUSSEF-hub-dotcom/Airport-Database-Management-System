@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flights - SkyPort International Airport</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane-departure"></i> SkyPort
+            </a>
+            <ul class="nav-links">
+                <li><a href="flights.html" class="active">Flights</a></li>
+                <li><a href="parking.html">Parking</a></li>
+                <li><a href="shops.html">Shops & Dine</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" style="color: var(--accent-color);"><i class="fa-solid fa-lock"></i>
+                        Admin</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#" class="btn-secondary">Log In</a>
+                <a href="#" class="btn-primary">Book Flight</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header"
+        style="background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <h1>Flight Information</h1>
+            <p>Real-time updates on arrivals and departures.</p>
+        </div>
+    </header>
+
+    <!-- Flight Search Widget -->
+    <section class="section search-section">
+        <div class="container">
+            <div class="flight-search-widget">
+                <div class="search-tabs">
+                    <button class="active"><i class="fa-solid fa-plane"></i> Flights</button>
+                    <button><i class="fa-solid fa-hotel"></i> Hotels</button>
+                    <button><i class="fa-solid fa-car"></i> Car Rental</button>
+                </div>
+                <div class="search-form">
+                    <div class="input-group">
+                        <label>From</label>
+                        <input type="text" value="SkyPort (SKY)" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>To</label>
+                        <input type="text" placeholder="Destination City or Airport">
+                    </div>
+                    <div class="input-group">
+                        <label>Date</label>
+                        <input type="date">
+                    </div>
+                    <button class="btn-search">Search Flights</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flight Status Board -->
+    <section class="flight-status section">
+        <div class="container">
+            <div class="section-header" style="color: var(--primary-color);">
+                <h2>Live Flight Status</h2>
+                <div class="status-tabs">
+                    <button class="tab-btn active" data-tab="departures">Departures</button>
+                    <button class="tab-btn" data-tab="arrivals">Arrivals</button>
+                </div>
+            </div>
+
+            <div class="flight-board-container">
+                <div class="flight-board-header">
+                    <span>Time</span>
+                    <span>Flight</span>
+                    <span>Destination</span>
+                    <span>Airline</span>
+                    <span>Gate</span>
+                    <span>Status</span>
+                </div>
+                <div id="flight-list" class="flight-list">
+                    <!-- Flight items will be injected by JS -->
+                </div>
+                <div class="board-footer">
+                    <p><i class="fa-regular fa-clock"></i> Last updated: <span id="last-updated">Just now</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>SkyPort</h3>
+                <p>Connecting the world, one flight at a time.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Passengers</h4>
+                <ul>
+                    <li><a href="flights.html">Flight Status</a></li>
+                    <li><a href="#">Check-in</a></li>
+                    <li><a href="#">Baggage</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Airport</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SkyPort International Airport. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking - SkyPort International Airport</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane-departure"></i> SkyPort
+            </a>
+            <ul class="nav-links">
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="parking.html" class="active">Parking</a></li>
+                <li><a href="shops.html">Shops & Dine</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" style="color: var(--accent-color);"><i class="fa-solid fa-lock"></i>
+                        Admin</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#" class="btn-secondary">Log In</a>
+                <a href="#" class="btn-primary">Book Flight</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header"
+        style="background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <h1>Airport Parking</h1>
+            <p>Secure, convenient, and affordable parking options.</p>
+        </div>
+    </header>
+
+    <!-- Parking Content -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <h2>Parking Rates</h2>
+                    <p>Choose the best parking option for your trip. Book online to save up to 20%.</p>
+
+                    <table class="rates-table">
+                        <thead>
+                            <tr>
+                                <th>Option</th>
+                                <th>Duration</th>
+                                <th>Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Short Term</td>
+                                <td>0 - 1 Hour</td>
+                                <td>$5.00</td>
+                            </tr>
+                            <tr>
+                                <td>Short Term</td>
+                                <td>Daily Max</td>
+                                <td>$30.00</td>
+                            </tr>
+                            <tr>
+                                <td>Long Term</td>
+                                <td>Per Day</td>
+                                <td>$15.00</td>
+                            </tr>
+                            <tr>
+                                <td>Valet</td>
+                                <td>Per Day</td>
+                                <td>$45.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h2>Reserve Parking</h2>
+                    <form class="contact-form">
+                        <div class="input-group">
+                            <label>Entry Date & Time</label>
+                            <input type="datetime-local">
+                        </div>
+                        <div class="input-group">
+                            <label>Exit Date & Time</label>
+                            <input type="datetime-local">
+                        </div>
+                        <div class="input-group">
+                            <label>Parking Type</label>
+                            <select
+                                style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                                <option>Short Term Garage</option>
+                                <option>Long Term Economy</option>
+                                <option>Valet Parking</option>
+                            </select>
+                        </div>
+                        <button class="btn-search" style="width: 100%;">Get Quote & Book</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>SkyPort</h3>
+                <p>Connecting the world, one flight at a time.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Passengers</h4>
+                <ul>
+                    <li><a href="flights.html">Flight Status</a></li>
+                    <li><a href="#">Check-in</a></li>
+                    <li><a href="#">Baggage</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Airport</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SkyPort International Airport. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

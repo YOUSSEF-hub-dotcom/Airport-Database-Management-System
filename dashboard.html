@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMS Dashboard - SkyPort</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+    <!-- Admin Navigation -->
+    <nav class="navbar admin-nav">
+        <div class="container">
+            <a href="dashboard.html" class="logo">
+                <i class="fa-solid fa-user-shield"></i> AMS Admin
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="index.html" class="btn-secondary"><i class="fa-solid fa-arrow-right-from-bracket"></i> Exit to
+                    Site</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="dashboard.html" class="admin-tab active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="airports.html" class="admin-tab"><i class="fa-solid fa-building"></i> Airports</a>
+            <a href="airlines.html" class="admin-tab"><i class="fa-solid fa-plane-tail"></i> Airlines</a>
+            <a href="admin_flights.html" class="admin-tab"><i class="fa-solid fa-plane"></i> Flights (Admin)</a>
+            <a href="passengers.html" class="admin-tab"><i class="fa-solid fa-users"></i> Passengers</a>
+            <a href="employees.html" class="admin-tab"><i class="fa-solid fa-id-card"></i> Employees</a>
+            <a href="gates.html" class="admin-tab"><i class="fa-solid fa-dungeon"></i> Gates</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <section class="admin-view active">
+                <div class="page-header"
+                    style="padding: 2rem 0; background: none; color: var(--text-color); text-align: left; text-shadow: none;">
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">System Overview</h1>
+                    <p style="color: var(--text-light); font-size: 1rem;">Welcome to the Airport Management System.</p>
+                </div>
+
+                <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fa-solid fa-plane-departure"></i></div>
+                        <h3>12</h3>
+                        <p>Active Flights</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fa-solid fa-users"></i></div>
+                        <h3>1,240</h3>
+                        <p>Passengers Today</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h3>3</h3>
+                        <p>Delayed Flights</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fa-solid fa-user-tie"></i></div>
+                        <h3>45</h3>
+                        <p>Active Employees</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

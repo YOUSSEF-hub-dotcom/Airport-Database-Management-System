@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Airlines - SkyPort Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+    <nav class="navbar admin-nav">
+        <div class="container">
+            <a href="dashboard.html" class="logo"><i class="fa-solid fa-user-shield"></i> AMS Admin</a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle"><i class="fa-solid fa-sun"></i><i
+                        class="fa-solid fa-moon"></i></button>
+                <a href="index.html" class="btn-secondary"><i class="fa-solid fa-arrow-right-from-bracket"></i> Exit</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container admin-container">
+        <aside class="admin-sidebar">
+            <a href="dashboard.html" class="admin-tab"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="airports.html" class="admin-tab"><i class="fa-solid fa-building"></i> Airports</a>
+            <a href="airlines.html" class="admin-tab active"><i class="fa-solid fa-plane-tail"></i> Airlines</a>
+            <a href="admin_flights.html" class="admin-tab"><i class="fa-solid fa-plane"></i> Flights (Admin)</a>
+            <a href="passengers.html" class="admin-tab"><i class="fa-solid fa-users"></i> Passengers</a>
+            <a href="employees.html" class="admin-tab"><i class="fa-solid fa-id-card"></i> Employees</a>
+            <a href="gates.html" class="admin-tab"><i class="fa-solid fa-dungeon"></i> Gates</a>
+        </aside>
+
+        <main class="admin-content">
+            <section class="admin-view active">
+                <div class="section-header" style="color: var(--text-color); margin-bottom: 1rem;">
+                    <h2 style="color: var(--text-color);">Manage Airlines</h2>
+                    <button class="btn-primary" onclick="openModal('airline')"><i class="fa-solid fa-plus"></i> Add
+                        Airline</button>
+                </div>
+                <div class="table-container">
+                    <table class="rates-table" id="airline-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Est. Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Template -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">Add Record</h2>
+            <form id="admin-form" class="contact-form">
+                <div id="modal-fields"></div>
+                <button type="submit" class="btn-search" style="width: 100%; margin-top: 1rem;">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

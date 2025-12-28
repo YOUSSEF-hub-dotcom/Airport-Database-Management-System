@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SkyPort International Airport</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane-departure"></i> SkyPort
+            </a>
+            <ul class="nav-links">
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="parking.html">Parking</a></li>
+                <li><a href="shops.html">Shops & Dine</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" style="color: var(--accent-color);"><i class="fa-solid fa-lock"></i>
+                        Admin</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#" class="btn-secondary">Log In</a>
+                <a href="#" class="btn-primary">Book Flight</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header"
+        style="background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1569154941061-e231b4725ef1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <h1>Passenger Services</h1>
+            <p>Making your journey comfortable and convenient.</p>
+        </div>
+    </header>
+
+    <!-- Services Content -->
+    <section class="section">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon-box"><i class="fa-solid fa-martini-glass-citrus"></i></div>
+                    <h3>VIP Lounges</h3>
+                    <p>Relax in comfort with complimentary refreshments, Wi-Fi, and shower facilities.</p>
+                    <a href="#">Book Access</a>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fa-solid fa-wifi"></i></div>
+                    <h3>Free Wi-Fi</h3>
+                    <p>High-speed internet access available throughout all terminals for unlimited time.</p>
+                    <a href="#">Connect Guide</a>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fa-solid fa-suitcase-rolling"></i></div>
+                    <h3>Baggage Services</h3>
+                    <p>Luggage wrapping, storage, and porter services to assist with your bags.</p>
+                    <a href="#">View Rates</a>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fa-solid fa-wheelchair"></i></div>
+                    <h3>Special Assistance</h3>
+                    <p>Dedicated support for passengers with reduced mobility or special needs.</p>
+                    <a href="#">Request Help</a>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                    <h3>Currency Exchange</h3>
+                    <p>Competitive rates for over 50 currencies at counters in Arrivals and Departures.</p>
+                    <a href="#">Find Locations</a>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fa-solid fa-person-breastfeeding"></i></div>
+                    <h3>Family Facilities</h3>
+                    <p>Nursing rooms, play areas, and stroller rentals for traveling families.</p>
+                    <a href="#">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>SkyPort</h3>
+                <p>Connecting the world, one flight at a time.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Passengers</h4>
+                <ul>
+                    <li><a href="flights.html">Flight Status</a></li>
+                    <li><a href="#">Check-in</a></li>
+                    <li><a href="#">Baggage</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Airport</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SkyPort International Airport. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shops & Dine - SkyPort International Airport</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane-departure"></i> SkyPort
+            </a>
+            <ul class="nav-links">
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="parking.html">Parking</a></li>
+                <li><a href="shops.html" class="active">Shops & Dine</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" style="color: var(--accent-color);"><i class="fa-solid fa-lock"></i>
+                        Admin</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#" class="btn-secondary">Log In</a>
+                <a href="#" class="btn-primary">Book Flight</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header"
+        style="background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1567789884554-0b844b597180?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <h1>Shops & Dining</h1>
+            <p>Explore world-class shopping and culinary experiences.</p>
+        </div>
+    </header>
+
+    <!-- Shops Content -->
+    <section class="section">
+        <div class="container">
+            <div class="services-grid">
+                <!-- Shop 1 -->
+                <div class="shop-card">
+                    <div class="shop-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="shop-content">
+                        <div class="shop-category">Shopping</div>
+                        <h3>Duty Free World</h3>
+                        <div class="shop-location"><i class="fa-solid fa-location-dot"></i> Terminal A, Gate A5</div>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-light);">Exclusive
+                            fragrances, cosmetics, and spirits tax-free.</p>
+                    </div>
+                </div>
+
+                <!-- Shop 2 -->
+                <div class="shop-card">
+                    <div class="shop-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="shop-content">
+                        <div class="shop-category">Dining</div>
+                        <h3>Sky Lounge Cafe</h3>
+                        <div class="shop-location"><i class="fa-solid fa-location-dot"></i> Terminal B, Food Court</div>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-light);">Artisan coffee and
+                            fresh pastries with a runway view.</p>
+                    </div>
+                </div>
+
+                <!-- Shop 3 -->
+                <div class="shop-card">
+                    <div class="shop-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="shop-content">
+                        <div class="shop-category">Shopping</div>
+                        <h3>Tech Hub</h3>
+                        <div class="shop-location"><i class="fa-solid fa-location-dot"></i> Terminal C, Gate C12</div>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-light);">Latest gadgets,
+                            headphones, and travel accessories.</p>
+                    </div>
+                </div>
+
+                <!-- Shop 4 -->
+                <div class="shop-card">
+                    <div class="shop-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="shop-content">
+                        <div class="shop-category">Dining</div>
+                        <h3>Global Tastes</h3>
+                        <div class="shop-location"><i class="fa-solid fa-location-dot"></i> Terminal A, Main Hall</div>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-light);">International
+                            cuisine buffet serving 24/7.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>SkyPort</h3>
+                <p>Connecting the world, one flight at a time.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Passengers</h4>
+                <ul>
+                    <li><a href="flights.html">Flight Status</a></li>
+                    <li><a href="#">Check-in</a></li>
+                    <li><a href="#">Baggage</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Airport</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SkyPort International Airport. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

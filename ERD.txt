@@ -1,0 +1,95 @@
+Airport Management System - Entity Relationship Diagram (Chen Notation)
+=======================================================================
+
+Legend:
++-----------+   Entity
++===========+   Weak Entity
+      ^
+     / \
+   < Name >     Relationship
+     \ /
+      v
+( Attribute )   Attribute
+(( Multi ))     Multivalued Attribute
+( .Derived. )   Derived Attribute
+( _PK_ )        Primary Key
+_____________________________________________________________________________________________________
+
+                                          ( _Employee_ID_ )
+                                                 |
+                                     ( Salary )--+--( Job_Title )
+                                                 |
+                                           +-----------+
+                                           | Employee  |
+                                           +-----------+
+                                                 | N
+                                                 |
+                                                 ^
+                                                / \
+                                            < Works_At >
+                                                \ /
+                                                 v
+                                                 |
+                                                 | 1
+( _Airline_ID_ )                           +-----------+                    ( _Airport_ID_ )
+       |                                   |  Airport  |                           |
+( Name )---+                               +-----------+                    ( Name )---+
+           |                                     | 1                                   |
+     +---------+                                 |                               ( Location )
+     | Airline |                                 |                                /        \
+     +---------+                                 |                           ( City )    ( Country )
+          | 1                                    |
+          |             ^                        |              ^
+          |            / \                       |             / \
+          +---------- < Operates > --------------+----------- < Flies_From > ----------------+
+                       \ /                       |             \ /                           |
+                        v                        |              v                            |
+                        |                        |                                           |
+                        | N                      |                                           |
+                  +---------+                    |                                           |
+                  | Flight  |                    |                                           |
+                  +---------+                    |                [Flight]                   |
+                   /   |   \                     |                   ^                       |
+     ( Arrival_Time )  |  ( Status )             ^                  / \                      ^
+                       |                        / \            < Assigned_To >              / \
+                 ( .Duration. )             < Includes >            \ /                  < Locate >
+                   ( _Flight_no_ )              \ /                  v                      \ /
+                                                 v                   |                       v
+                                                 |                   |                       |
+                                                 |                   |                       |
+                                                 | N                 |                       | N
+                                            +==========+             |                  +==========+
+                                            || Ticket ||             +----------------- ||  Gate  ||
+                                            +==========+                                +==========+
+                                             /    | N   \                                /    |    \
+                                    ( Price )     |    ( Seat_number )          ( Terminal )  |    ( Status )
+                                                  |                                           |
+                                           ( Booking_Date )                            ( _Gate_number_ )
+                                                  |
+                                                  ^
+                                                 / \
+                                              < Books >
+                                                 \ /
+                                                  v
+                                                  | 1
+                                            +-----------+
+                                            | Passenger |
+                                            +-----------+
+                                             /    |      \
+                                     ( Age )      |     ( Address )
+                                                  |
+                                            ( _Passenger_ID_ )
+                                                  |
+                                               ( Name )
+                                               /      \
+                                          ( First )  ( Last )
+                                                  |
+                                           (( Phone_number ))
+
+---------------------------------------------------------
+Note:
+- Attributes are shown in ovals ( ).
+- Multivalued attributes are in double ovals (( )).
+- Derived attributes are in dotted ovals ( . . ).
+- Primary Keys are underlined ( _ _ ).
+- Composite attributes branch out.

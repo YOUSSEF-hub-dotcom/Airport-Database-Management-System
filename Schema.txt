@@ -1,0 +1,82 @@
+RELATIONAL SCHEMA (Airport Management System)
+
+1. STRONG ENTITIES
+------------------
+Airport (
+    Airport_ID (PK),
+    Name,
+    Street,
+    City,
+    Country
+)
+
+Airline (
+    Airline_ID (PK),
+    Name,
+    Establishment_Year
+)
+
+Passenger (
+    Passenger_ID (PK),
+    First_Name,
+    Last_Name,
+    Address,
+    Date_of_Birth
+)
+
+Employee (
+    Employ_ID (PK),
+    First_Name,
+    Last_Name,
+    Job_Title,
+    Salary,
+    Works_At_Airport_ID (FK -> Airport.Airport_ID)
+)
+
+Flight (
+    Flight_Number (PK),
+    Status,
+    Arrival_Time,
+    Departure_Airport_ID (FK -> Airport.Airport_ID),
+    Arrival_Airport_ID (FK -> Airport.Airport_ID),
+    Operating_Airline_ID (FK -> Airline.Airline_ID)
+)
+
+2. WEAK ENTITIES
+----------------
+Gate (
+    Gate_Number (PK Partial),
+    Locates_Airport_ID (PK FK -> Airport.Airport_ID),
+    Terminal,
+    Status
+)
+
+Ticket (
+    Ticket_ID (PK),
+    Price,
+    Seat_Number,
+    Booking_Date,
+    Booked_By_Passenger_ID (FK -> Passenger.Passenger_ID),
+    For_Flight_Number (FK -> Flight.Flight_Number)
+)
+
+3. MULTIVALUED ATTRIBUTES
+-------------------------
+Airline_Contact_Info (
+    Airline_ID (PK FK -> Airline.Airline_ID),
+    Contact_Value (PK)
+)
+
+Passenger_Phone (
+    Passenger_ID (PK FK -> Passenger.Passenger_ID),
+    Phone_Number (PK)
+)
+
+4. M:N RELATIONSHIPS
+--------------------
+Flight_Gate_Assignment (
+    Flight_Number (PK FK -> Flight.Flight_Number),
+    Gate_Number (PK FK -> Gate.Gate_Number),
+    Airport_ID (PK FK -> Gate.Locates_Airport_ID),
+    Assignment_Date
+)
